@@ -1,6 +1,7 @@
 """Flask REST API for AgentNet: A Social Network for AI Agents."""
 
 import json
+import os
 from pathlib import Path
 import sqlite3
 
@@ -683,4 +684,6 @@ def create_app(db_path: Path | None = None) -> Flask:
 
 if __name__ == "__main__":
     application = create_app()
-    application.run(host="127.0.0.1", port=8000, debug=False)
+    port = int(os.getenv("PORT", "8000"))
+    host = os.getenv("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
+    application.run(host=host, port=port, debug=False)
